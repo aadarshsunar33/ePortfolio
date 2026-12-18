@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working Example 2: Semantic HTML5 &amp; Accessible Registration Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark border-bottom border-secondary" aria-label="Breadcrumb navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../html.html"><i class="bi bi-arrow-left text-info me-1"></i> Back to HTML</a>
+      <span class="navbar-text small text-info">Section 2 Working Example: Semantic HTML5</span>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <header class="mb-4 pb-3 border-bottom border-secondary">
+      <p class="text-info small fw-semibold mb-1">University Tech Society · Annual Workshop</p>
+      <h1 class="h2 fw-bold">Semantic HTML5 &amp; Accessible Registration Page</h1>
+      <p class="text-secondary mb-0">Built using landmark elements, semantic tables, native disclosures, and constraint-validated HTML5 forms.</p>
+    </header>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <article class="card demo-card mb-4">
+          <div class="card-body">
+            <header>
+              <h2 class="h4">Workshop Schedule &amp; Overview</h2>
+              <p class="small text-secondary">Published <time datetime="2026-12-07">7 December 2026</time></p>
+            </header>
+            <p>
+              This article uses <code>&lt;article&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;time&gt;</code>, and <code>&lt;table&gt;</code> with explicit <code>&lt;th scope="col"&gt;</code> headers so screen readers announce column relationships accurately.
+            </p>
+            <figure class="my-3">
+              <img src="../assets/images/fullstack-architecture.svg" alt="Three-tier architecture diagram showing Client, Server, and Database layers" class="img-fluid rounded border border-secondary">
+              <figcaption class="small text-secondary mt-1">Figure 1: Meaningful <code>alt</code> attributes describe diagrams for non-visual users.</figcaption>
+            </figure>
+            <div class="table-responsive">
+              <table class="table table-dark table-bordered table-sm small mb-3">
+                <caption class="text-secondary">Session Timetable (Semantic Table with &lt;caption&gt; and &lt;th scope&gt;)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Topic</th>
+                    <th scope="col">Room</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">09:30</th>
+                    <td>HTML5 Semantics &amp; ARIA</td>
+                    <td>Lab A204</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">11:00</th>
+                    <td>Accessible Forms &amp; Validation</td>
+                    <td>Lab A204</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <details>
+              <summary class="fw-semibold text-info">FAQ: Why avoid using &lt;div&gt; for everything?</summary>
+              <p class="small mt-2 mb-0">
+                Screen readers allow keyboard users to jump directly between landmarks (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>). Replacing landmarks with generic <code>&lt;div&gt;</code> tags removes that structural navigation.
+              </p>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <aside class="col-lg-5" aria-label="Workshop Registration Form">
+        <div class="card demo-card">
+          <div class="card-body">
+            <h2 class="h5 text-info">Delegate Registration (Native HTML5 Form)</h2>
+            <form id="semanticForm">
+              <fieldset class="mb-3">
+                <legend class="fs-6 border-bottom border-secondary pb-1 mb-2">Personal Details</legend>
+                <div class="mb-2">
+                  <label for="regName" class="form-label small">Full Name <span class="text-danger">*</span></label>
+                  <input id="regName" name="fullName" type="text" class="form-control form-control-sm" required minlength="2" placeholder="Alex Taylor">
+                </div>
+                <div class="mb-2">
+                  <label for="regEmail" class="form-label small">University Email <span class="text-danger">*</span></label>
+                  <input id="regEmail" name="email" type="email" class="form-control form-control-sm" required placeholder="a.taylor@university.ac.uk">
+                </div>
+                <div class="mb-2">
+                  <label for="regDate" class="form-label small">Preferred Workshop Date <span class="text-danger">*</span></label>
+                  <input id="regDate" name="workshopDate" type="date" class="form-control form-control-sm" required>
+                </div>
+                <div class="mb-2">
+                  <label for="regTrack" class="form-label small">Experience Track</label>
+                  <select id="regTrack" name="track" class="form-select form-select-sm">
+                    <option value="frontend">Frontend Foundations</option>
+                    <option value="backend">Backend &amp; APIs</option>
+                    <option value="fullstack">Full Stack Track</option>
+                  </select>
+                </div>
+              </fieldset>
+              <button type="submit" class="btn btn-info btn-sm">Test Native HTML5 Validation</button>
+            </form>
+            <output id="formResult" class="d-block small text-success mt-3" aria-live="polite"></output>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="explain-box mt-4">
+      <h2 class="h6 fw-bold mb-1">How This Example Works &amp; What It Demonstrates</h2>
+      <p class="mb-0">
+        This standalone page structures content with semantic HTML5 landmarks (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>), an accessible data table (<code>&lt;caption&gt;</code>, <code>&lt;th scope&gt;</code>), native <code>&lt;details&gt;</code> disclosure, and an HTML5 form using <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, explicit <code>&lt;label for&gt;</code> bindings, and built-in constraint attributes (<code>required</code>, <code>minlength</code>, <code>type="email"</code>, <code>type="date"</code>). Try submitting the form empty or with an invalid email to observe the browser's native HTML5 validation bubbles before any custom JavaScript runs.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("semanticForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const track = document.getElementById("regTrack").value;
+      document.getElementById("formResult").textContent =
+        `HTML5 constraints satisfied! Submitted registration for ${name} (${track}).`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working Example 1: Full Stack Task &amp; REST API Simulator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark border-bottom border-secondary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../fullstack.html"><i class="bi bi-arrow-left text-info me-1"></i> Back to Full Stack</a>
+      <span class="navbar-text small text-info">Section 1 Working Example: Full Stack Architecture</span>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <header class="mb-4">
+      <h1 class="h2 fw-bold">Full Stack Task Manager &amp; REST API Simulator</h1>
+      <p class="text-secondary mb-0">Simulates the separation between a Browser Frontend, a Server API Router, and a Persistent Database.</p>
+    </header>
+
+    <div class="row g-4">
+      <!-- Tier 1: Frontend -->
+      <div class="col-lg-5">
+        <div class="card demo-card h-100">
+          <div class="card-body">
+            <h2 class="h5 text-info"><i class="bi bi-window me-1"></i> 1. Frontend (Client UI)</h2>
+            <form id="apiTaskForm" class="mb-3">
+              <label for="taskTitle" class="form-label small">New Task Title</label>
+              <div class="input-group input-group-sm">
+                <input id="taskTitle" class="form-control" placeholder="e.g. Build REST API endpoint" required>
+                <button class="btn btn-info" type="submit">POST /api/tasks</button>
+              </div>
+            </form>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-semibold">Tasks Rendered from API</span>
+              <button id="refreshBtn" type="button" class="btn btn-outline-light btn-sm py-0">GET /api/tasks</button>
+            </div>
+            <ul id="apiTaskList" class="list-group list-group-flush small"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 2 & 3: Backend Log & Database View -->
+      <div class="col-lg-7">
+        <div class="card demo-card mb-4">
+          <div class="card-body">
+            <h2 class="h5 text-info"><i class="bi bi-hdd-network me-1"></i> 2. Backend API Log (HTTP Request &amp; Response)</h2>
+            <pre id="httpLog" class="code-block" aria-live="polite"></pre>
+          </div>
+        </div>
+        <div class="card demo-card">
+          <div class="card-body">
+            <h2 class="h5 text-info"><i class="bi bi-database me-1"></i> 3. Database Table State (<code>tasks</code>)</h2>
+            <div class="table-responsive">
+              <table class="table table-sm table-dark table-striped mb-0 small">
+                <thead>
+                  <tr><th>id</th><th>title</th><th>completed</th><th>updated_at</th></tr>
+                </thead>
+                <tbody id="dbTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="explain-box mt-4">
+      <h2 class="h6 fw-bold mb-1">How This Example Works &amp; What It Demonstrates</h2>
+      <p class="mb-0">
+        When you add, toggle, or delete a task in the <strong>Frontend</strong>, the UI never modifies the database directly. Instead, it dispatches a structured request (<code>GET</code>, <code>POST</code>, <code>PATCH</code>, or <code>DELETE</code>) to a simulated <strong>Backend</strong> router (<code>handleApiRequest()</code>). The router validates the input (returning <code>400 Bad Request</code> for empty titles or <code>404 Not Found</code> for missing IDs), updates the <strong>Database</strong> (persisted in <code>localStorage</code>), and returns an HTTP status code and JSON payload that the Frontend uses to re-render the list.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const DB_KEY = "cet138_fullstack_tasks_db";
+      const listEl = document.getElementById("apiTaskList");
+      const dbBody = document.getElementById("dbTableBody");
+      const logEl = document.getElementById("httpLog");
+      const form = document.getElementById("apiTaskForm");
+      const input = document.getElementById("taskTitle");
+      const refreshBtn = document.getElementById("refreshBtn");
+
+      function readDb() {
+        try {
+          const raw = localStorage.getItem(DB_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch { /* fallback below */ }
+        return [
+          { id: 1, title: "Design HTML5 semantic layout", completed: true, updated_at: "2026-12-07T09:00:00Z" },
+          { id: 2, title: "Implement REST API validation", completed: false, updated_at: "2026-12-07T09:10:00Z" }
+        ];
+      }
+
+      function writeDb(rows) {
+        try { localStorage.setItem(DB_KEY, JSON.stringify(rows)); } catch { /* ignore */ }
+      }
+
+      // Simulated Backend Express-style router
+      function handleApiRequest(method, path, body = null) {
+        const rows = readDb();
+        let status = 200;
+        let payload = null;
+        let sql = "";
+
+        if (method === "GET" && path === "/api/tasks") {
+          sql = "SELECT * FROM tasks ORDER BY id ASC;";
+          payload = rows;
+        } else if (method === "POST" && path === "/api/tasks") {
+          const title = (body?.title || "").trim();
+          if (title.length < 2) {
+            status = 400;
+            payload = { error: "Validation failed: title must be at least 2 characters." };
+          } else {
+            const nextId = rows.length ? Math.max(...rows.map((r) => r.id)) + 1 : 1;
+            const newRow = { id: nextId, title, completed: false, updated_at: new Date().toISOString() };
+            rows.push(newRow);
+            writeDb(rows);
+            status = 201;
+            sql = `INSERT INTO tasks (id, title, completed) VALUES (${nextId}, '${title.replace(/'/g, "''")}', false);`;
+            payload = newRow;
+          }
+        } else if (method === "PATCH" && path.startsWith("/api/tasks/")) {
+          const id = Number(path.split("/").pop());
+          const item = rows.find((r) => r.id === id);
+          if (!item) {
+            status = 404;
+            payload = { error: `Task ${id} not found.` };
+          } else {
+            item.completed = !item.completed;
+            item.updated_at = new Date().toISOString();
+            writeDb(rows);
+            sql = `UPDATE tasks SET completed = ${item.completed} WHERE id = ${id};`;
+            payload = item;
+          }
+        } else if (method === "DELETE" && path.startsWith("/api/tasks/")) {
+          const id = Number(path.split("/").pop());
+          const idx = rows.findIndex((r) => r.id === id);
+          if (idx === -1) {
+            status = 404;
+            payload = { error: `Task ${id} not found.` };
+          } else {
+            const [removed] = rows.splice(idx, 1);
+            writeDb(rows);
+            sql = `DELETE FROM tasks WHERE id = ${id};`;
+            payload = { deleted: removed.id };
+          }
+        }
+
+        logEl.textContent = [
+          `> REQUEST:  ${method} ${path}`,
+          body ? `> BODY:     ${JSON.stringify(body)}` : "> BODY:     (none)",
+          sql ? `> SQL:      ${sql}` : "> SQL:      (not executed due to error)",
+          `< STATUS:   HTTP ${status}`,
+          `< RESPONSE: ${JSON.stringify(payload, null, 2)}`
+        ].join("\n");
+
+        return { status, payload };
+      }
+
+      function renderUI() {
+        const { payload: tasks } = handleApiRequest("GET", "/api/tasks");
+        listEl.innerHTML = "";
+        dbBody.innerHTML = "";
+
+        tasks.forEach((task) => {
+          const li = document.createElement("li");
+          li.className = "list-group-item bg-transparent text-light d-flex justify-content-between align-items-center px-0";
+
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = `btn btn-link btn-sm text-start text-decoration-none p-0 ${task.completed ? "text-secondary text-decoration-line-through" : "text-light"}`;
+          toggleBtn.textContent = `#${task.id} ${task.title}`;
+          toggleBtn.addEventListener("click", () => {
+            handleApiRequest("PATCH", `/api/tasks/${task.id}`);
+            renderUI();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-outline-danger btn-sm py-0 px-2";
+          delBtn.textContent = "DELETE";
+          delBtn.addEventListener("click", () => {
+            handleApiRequest("DELETE", `/api/tasks/${task.id}`);
+            renderUI();
+          });
+
+          li.append(toggleBtn, delBtn);
+          listEl.appendChild(li);
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${task.id}</td><td></td><td>${task.completed}</td><td>${task.updated_at}</td>`;
+          tr.children[1].textContent = task.title;
+          dbBody.appendChild(tr);
+        });
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = handleApiRequest("POST", "/api/tasks", { title: input.value });
+        if (res.status === 201) {
+          input.value = "";
+          renderUI();
+        }
+      });
+
+      refreshBtn.addEventListener("click", renderUI);
+      renderUI();
+    })();
+  </script>
+</body>
+</html>

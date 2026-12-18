@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Full Stack Client-Server Architecture Diagram</title>
+  <desc id="archDesc">Diagram showing the Browser Frontend sending an HTTP request to the Backend Server, which queries the Database and returns a JSON or HTML response.</desc>
+  <defs>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0dcaf0"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#20c997"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="220" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Frontend -->
+  <rect x="30" y="42" width="195" height="136" rx="10" fill="#1f2937" stroke="#0dcaf0" stroke-width="2"/>
+  <text x="127" y="72" text-anchor="middle" fill="#0dcaf0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">1. Client (Frontend)</text>
+  <text x="127" y="96" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="12">Browser UI</text>
+  <text x="127" y="118" text-anchor="middle" fill="#9da7b3" font-family="system-ui, sans-serif" font-size="11">HTML5 · CSS3 · Bootstrap</text>
+  <text x="127" y="136" text-anchor="middle" fill="#9da7b3" font-family="system-ui, sans-serif" font-size="11">JavaScript · fetch() API</text>
+  <text x="127" y="160" text-anchor="middle" fill="#7ee787" font-family="monospace" font-size="11">Renders DOM</text>
+
+  <!-- Backend -->
+  <rect x="312" y="42" width="195" height="136" rx="10" fill="#1f2937" stroke="#a371f7" stroke-width="2"/>
+  <text x="410" y="72" text-anchor="middle" fill="#c29ffa" font-family="system-ui, sans-serif" font-size="15" font-weight="700">2. Server (Backend)</text>
+  <text x="410" y="96" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="12">Application &amp; API Layer</text>
+  <text x="410" y="118" text-anchor="middle" fill="#9da7b3" font-family="system-ui, sans-serif" font-size="11">Node.js / Express · Python</text>
+  <text x="410" y="136" text-anchor="middle" fill="#9da7b3" font-family="system-ui, sans-serif" font-size="11">Routing · Auth · Validation</text>
+  <text x="410" y="160" text-anchor="middle" fill="#d2a8ff" font-family="monospace" font-size="11">REST / JSON</text>
+
+  <!-- Database -->
+  <rect x="595" y="42" width="195" height="136" rx="10" fill="#1f2937" stroke="#20c997" stroke-width="2"/>
+  <text x="692" y="72" text-anchor="middle" fill="#20c997" font-family="system-ui, sans-serif" font-size="15" font-weight="700">3. Database (Data)</text>
+  <text x="692" y="96" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="12">Persistent Storage</text>
+  <text x="692" y="118" text-anchor="middle" fill="#9da7b3" font-family="system-ui, sans-serif" font-size="11">PostgreSQL · MySQL</text>
+  <text x="692" y="136" text-anchor="middle" fill="#9da7b3" font-family="system-ui, sans-serif" font-size="11">MongoDB · SQLite</text>
+  <text x="692" y="160" text-anchor="middle" fill="#7ee787" font-family="monospace" font-size="11">CRUD Queries</text>
+
+  <!-- Arrows Frontend <-> Backend -->
+  <line x1="227" y1="86" x2="306" y2="86" stroke="#0dcaf0" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="268" y="77" text-anchor="middle" fill="#0dcaf0" font-family="monospace" font-size="10">HTTP Req</text>
+
+  <line x1="310" y1="138" x2="231" y2="138" stroke="#20c997" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="268" y="154" text-anchor="middle" fill="#20c997" font-family="monospace" font-size="10">200 JSON</text>
+
+  <!-- Arrows Backend <-> Database -->
+  <line x1="509" y1="86" x2="589" y2="86" stroke="#0dcaf0" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="550" y="77" text-anchor="middle" fill="#0dcaf0" font-family="monospace" font-size="10">SQL Query</text>
+
+  <line x1="593" y1="138" x2="513" y2="138" stroke="#20c997" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="550" y="154" text-anchor="middle" fill="#20c997" font-family="monospace" font-size="10">Rows / Docs</text>
+</svg>

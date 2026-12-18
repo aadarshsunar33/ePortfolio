@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack ePortfolio | Portfolio</title>
+  <meta name="description" content="Multi-page Full Stack ePortfolio covering Full Stack Architecture, HTML5, CSS3, Bootstrap 5, and JavaScript with live interactive demos.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top bg-dark border-bottom border-secondary" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-code-slash text-info"></i> Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+          <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero d-flex align-items-center">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-9">
+          <h1 class="display-4 fw-bold">Full Stack <span class="text-info">ePortfolio</span></h1>
+          <p class="lead text-light-emphasis">
+            A multi-page web portfolio built to showcase core full stack web technologies—combining clear explanations, interactive browser playgrounds, and standalone working examples across all five topics.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a href="#topics" class="btn btn-info btn-lg"><i class="bi bi-compass me-1"></i> Explore 5 Topics</a>
+            <a href="fullstack.html" class="btn btn-outline-light btn-lg"><i class="bi bi-arrow-right me-1"></i> Start Topic 1</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-9">
+            <h2>About Assessment Context</h2>
+            <p>
+              I put this portfolio together while preparing for junior full stack developer applications, focusing on both how full stack systems work end to end and how core frontend technologies behave in practice.
+            </p>
+            <p class="mb-0">
+              Across the five topic pages, each section pairs concise technical notes with hands-on demos—covering simulated REST API requests, live HTML parsing, CSS layout and box-model controls, Bootstrap components, client-side validation, <code>localStorage</code> persistence, and asynchronous <code>fetch()</code> calls.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="topics" class="py-5">
+      <div class="container">
+        <h2>5 ePortfolio Topics</h2>
+        <p class="text-secondary mb-4">Quick definitions of each technology—open any topic for full explanations, an interactive playground, and a standalone working example.</p>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <article class="card demo-card topic-card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="small text-info fw-semibold mb-1">Topic 01</span>
+                <h3 class="h5">What is Full Stack Development?</h3>
+                <p class="small text-secondary flex-grow-1">
+                  Full stack development is the practice of building every layer of a web application—the frontend user interface, the backend server and APIs, and the database for persistent data.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <a href="fullstack.html" class="btn btn-info btn-sm">Open Topic <i class="bi bi-arrow-right ms-1"></i></a>
+                  <a href="examples/fullstack-demo.html" class="btn btn-outline-light btn-sm">Live Demo</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card demo-card topic-card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="small text-info fw-semibold mb-1">Topic 02</span>
+                <h3 class="h5">What is HTML?</h3>
+                <p class="small text-secondary flex-grow-1">
+                  HTML (HyperText Markup Language) is the standard markup language that gives a web page its structure and meaning using headings, paragraphs, links, tables, forms, and semantic tags.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <a href="html.html" class="btn btn-info btn-sm">Open Topic <i class="bi bi-arrow-right ms-1"></i></a>
+                  <a href="examples/html-semantic-demo.html" class="btn btn-outline-light btn-sm">Live Demo</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card demo-card topic-card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="small text-info fw-semibold mb-1">Topic 03</span>
+                <h3 class="h5">What is CSS?</h3>
+                <p class="small text-secondary flex-grow-1">
+                  CSS (Cascading Style Sheets) is the styling language that controls how HTML elements are presented, managing colours, fonts, spacing, responsive Flexbox and Grid layouts, and visual design.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <a href="css.html" class="btn btn-info btn-sm">Open Topic <i class="bi bi-arrow-right ms-1"></i></a>
+                  <a href="examples/css-layout-demo.html" class="btn btn-outline-light btn-sm">Live Demo</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-6">
+            <article class="card demo-card topic-card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="small text-info fw-semibold mb-1">Topic 04</span>
+                <h3 class="h5">What is Bootstrap?</h3>
+                <p class="small text-secondary flex-grow-1">
+                  Bootstrap is a mobile-first frontend CSS and JavaScript framework that speeds up responsive UI design using a 12-column grid, utility classes, and pre-built components like navbars, cards, and modals.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <a href="bootstrap.html" class="btn btn-info btn-sm">Open Topic <i class="bi bi-arrow-right ms-1"></i></a>
+                  <a href="examples/bootstrap-dashboard-demo.html" class="btn btn-outline-light btn-sm">Live Demo</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-6">
+            <article class="card demo-card topic-card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="small text-info fw-semibold mb-1">Topic 05</span>
+                <h3 class="h5">What is JavaScript?</h3>
+                <p class="small text-secondary flex-grow-1">
+                  JavaScript is the programming language of the web that turns static pages into dynamic applications—handling user events, updating the DOM, validating forms, saving data, and calling APIs.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <a href="javascript.html" class="btn btn-info btn-sm">Open Topic <i class="bi bi-arrow-right ms-1"></i></a>
+                  <a href="examples/javascript-app-demo.html" class="btn btn-outline-light btn-sm">Live Demo</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="topBtn" type="button" class="btn btn-info rounded-circle" aria-label="Back to top" hidden>
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

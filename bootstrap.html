@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4. Bootstrap Framework | Portfolio</title>
+  <meta name="description" content="Bootstrap 5 12-column responsive grid, utility classes, declarative JS plugins, and interactive component showcase.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top bg-dark border-bottom border-secondary" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-code-slash text-info"></i> Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="bootstrap.html">Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="mb-2">
+        <ol class="breadcrumb small mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">4. Bootstrap Framework</li>
+        </ol>
+      </nav>
+      <h1 class="display-5 fw-bold mb-2">4. Bootstrap Framework</h1>
+      <p class="text-secondary mb-0">Mobile-first 12-column grid, utility API, declarative JS plugins, and custom theme integration.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="bootstrap" class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <h2>Grid, Utilities &amp; JS Components</h2>
+            <p>
+              <strong>Bootstrap 5</strong> is an open-source, mobile-first CSS and JavaScript UI framework built on Flexbox and CSS custom properties (<code>--bs-*</code>). It enables rapid, consistent, accessible UI development without writing boilerplate CSS from scratch.
+            </p>
+            <ul>
+              <li><strong>12-Column Responsive Grid:</strong> Inside <code>.container</code> &gt; <code>.row</code>, column classes combine across breakpoints (<code>xs &lt;576px</code>, <code>sm &ge;576px</code>, <code>md &ge;768px</code>, <code>lg &ge;992px</code>, <code>xl &ge;1200px</code>, <code>xxl &ge;1400px</code>). For example, <code>col-lg-4</code> spans 4/12 (33.3%) of the row on large screens.</li>
+              <li><strong>Utility API:</strong> Declarative spacing (<code>p-3</code>, <code>mb-2</code>), Flexbox (<code>d-flex</code>, <code>gap-2</code>), and display utilities reduce custom stylesheet bloat.</li>
+              <li><strong>Declarative JS Plugins:</strong> Modals, collapsible navbars, accordions, and alerts work via <code>data-bs-toggle</code> and <code>data-bs-target</code> attributes with built-in ARIA attributes and keyboard focus management.</li>
+              <li><strong>Engineering Trade-off:</strong> Bootstrap accelerates MVPs and admin dashboards; however, combining Bootstrap with a custom stylesheet (as done in <code>css/style.css</code>) prevents sites from looking generic.</li>
+            </ul>
+            <div class="explain-box mt-3">
+              <strong>How the demo works &amp; what it demonstrates:</strong> Every element on the right uses live Bootstrap 5.3 classes. Resize the browser window to watch the grid columns reflow and the live <code>#bpBadge</code> detector update, trigger the accessible Modal via <code>data-bs-toggle="modal"</code>, and test Bootstrap's <code>.was-validated</code> form feedback.
+            </div>
+            <a href="examples/bootstrap-dashboard-demo.html" class="btn btn-outline-light btn-sm mt-3">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Open Standalone Example: Bootstrap 5 Storefront, Accordion &amp; Toast UI
+            </a>
+          </div>
+          <div class="col-lg-7">
+            <div class="card demo-card h-100">
+              <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <h2 class="h5 border-0 pb-0 mb-0">Working Demo: Live Bootstrap 5 Components</h2>
+                  <span class="badge text-bg-info">Active breakpoint: <span id="bpBadge">detecting...</span></span>
+                </div>
+
+                <nav class="navbar navbar-expand-sm bg-body-secondary rounded mb-3 px-2" aria-label="Demo navbar">
+                  <div class="container-fluid">
+                    <span class="navbar-brand fw-semibold">DemoNav</span>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav" aria-controls="demoNav" aria-expanded="false" aria-label="Toggle demo navigation">
+                      <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="demoNav">
+                      <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link active" href="#bootstrap">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#bootstrap">Catalog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#bootstrap">Support</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </nav>
+
+                <p class="small mb-1">Responsive Grid (<code>col-12 col-sm-6 col-lg-4</code> — resize window to see reflow):</p>
+                <div class="row g-2 mb-3">
+                  <div class="col-12 col-sm-6 col-lg-4"><div class="grid-cell">Column A</div></div>
+                  <div class="col-12 col-sm-6 col-lg-4"><div class="grid-cell">Column B</div></div>
+                  <div class="col-12 col-sm-12 col-lg-4"><div class="grid-cell">Column C</div></div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <button type="button" class="btn btn-primary btn-sm">Primary</button>
+                  <button type="button" class="btn btn-success btn-sm">Success</button>
+                  <button type="button" class="btn btn-danger btn-sm">Danger</button>
+                  <button type="button" class="btn btn-outline-info btn-sm">Outline Info</button>
+                  <button type="button" class="btn btn-warning btn-sm">Warning</button>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <h3 class="h6 card-title">Bootstrap Card &amp; Modal</h3>
+                        <p class="card-text small">Styled with <code>.card</code> and opened via <code>data-bs-toggle="modal"</code>.</p>
+                        <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#demoModal">Open modal</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <form id="bsForm" class="needs-validation" novalidate>
+                      <label for="bsEmail" class="form-label small mb-1">Newsletter Email</label>
+                      <input id="bsEmail" type="email" class="form-control form-control-sm mb-1" placeholder="student@university.ac.uk" required>
+                      <div class="invalid-feedback">Please enter a valid email address.</div>
+                      <div class="form-check my-2">
+                        <input id="bsCheck" type="checkbox" class="form-check-input" required>
+                        <label for="bsCheck" class="form-check-label small">Agree to demo terms</label>
+                        <div class="invalid-feedback">Please tick the checkbox.</div>
+                      </div>
+                      <button class="btn btn-primary btn-sm" type="submit">Validate &amp; Submit</button>
+                      <span id="bsMsg" class="small ms-2 text-success" aria-live="polite"></span>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title h5 border-0 pb-0 mb-0" id="demoModalLabel">Bootstrap 5 Modal</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                This dialog is controlled by Bootstrap's JavaScript bundle via <code>data-bs-toggle="modal"</code> and <code>data-bs-dismiss="modal"</code>, supporting keyboard <code>Esc</code> dismissal and focus restoration.
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="d-flex justify-content-between align-items-center pt-4 mt-5 border-top border-secondary" aria-label="Topic navigation">
+          <a href="css.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left me-1"></i> Previous: 3. CSS</a>
+          <a href="javascript.html" class="btn btn-info btn-sm">Next: 5. JavaScript <i class="bi bi-arrow-right ms-1"></i></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <button id="topBtn" type="button" class="btn btn-info rounded-circle" aria-label="Back to top" hidden>
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

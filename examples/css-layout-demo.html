@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working Example 3: Pure CSS3 Grid, Flexbox &amp; Custom Properties</title>
+  <style>
+    /* Pure CSS3 showcase - zero Bootstrap or external UI framework */
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: rgba(148, 163, 184, 0.25);
+      --radius: 14px;
+    }
+
+    body.light-theme {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Flexbox Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.5rem;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .btn-css {
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background-color: transparent;
+      color: var(--accent);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-css:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    /* Responsive CSS Grid Gallery */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    /* Flexbox Card Layout */
+    .css-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .css-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .css-card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .css-card p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .tag {
+      background-color: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Flexbox Alignment Sandbox */
+    .flex-playground {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .flex-stage {
+      display: flex;
+      gap: 0.75rem;
+      min-height: 90px;
+      padding: 0.75rem;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      margin-top: 0.75rem;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .flex-item {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+    }
+
+    /* CSS Specificity Demonstration (100 vs 10 vs 1) */
+    .spec-box {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      font-weight: 600;
+    }
+    p.spec-target { background-color: #334155; color: #f8fafc; }       /* specificity: 0,1,1 */
+    .spec-box.spec-highlight { background-color: #0284c7; color: #fff; } /* specificity: 0,2,0 (wins over 0,1,1) */
+    #specWinner { border: 2px solid #fbbf24; }                           /* specificity: 1,0,0 */
+
+    .explain-box {
+      margin-top: 2rem;
+      padding: 1rem 1.25rem;
+      border-left: 4px solid var(--accent);
+      background-color: var(--surface);
+      border-radius: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 0.75rem 1rem; }
+      .wrapper { padding: 1.25rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../css.html">&larr; Back to CSS</a>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <span style="font-size:0.9rem; color:var(--muted);">Pure CSS3 Demo (No Bootstrap)</span>
+      <button id="themeBtn" type="button" class="btn-css">Toggle Light / Dark Theme</button>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <h1>Pure CSS3 Responsive Grid, Flexbox &amp; Custom Properties</h1>
+    <p style="color:var(--muted);">
+      Resize the browser window to observe CSS Grid automatically reflowing columns without media-query breakpoints, hover cards to see CSS transitions, or switch themes using CSS variables.
+    </p>
+
+    <section class="project-grid" aria-label="CSS Layout Showcase Cards">
+      <article class="css-card">
+        <h2>CSS Custom Properties</h2>
+        <p>Variables declared under <code>:root</code> let the entire colour palette switch cleanly via a single class toggle.</p>
+        <div class="card-footer"><span class="tag">:root --accent</span><span>Cascade</span></div>
+      </article>
+      <article class="css-card">
+        <h2>CSS Grid Auto-Fit</h2>
+        <p><code>grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))</code> creates fluid responsive cards.</p>
+        <div class="card-footer"><span class="tag">display: grid</span><span>2D Layout</span></div>
+      </article>
+      <article class="css-card">
+        <h2>Flexbox Alignment</h2>
+        <p>Cards use <code>flex-direction: column</code> with <code>flex-grow: 1</code> on body text so footers stay aligned.</p>
+        <div class="card-footer"><span class="tag">display: flex</span><span>1D Layout</span></div>
+      </article>
+    </section>
+
+    <section class="flex-playground">
+      <h2 style="margin-top:0;">Interactive Flexbox Alignment Demo</h2>
+      <label for="justifySelect"><code>justify-content</code>: </label>
+      <select id="justifySelect">
+        <option value="flex-start">flex-start</option>
+        <option value="center">center</option>
+        <option value="flex-end">flex-end</option>
+        <option value="space-between">space-between</option>
+        <option value="space-around">space-around</option>
+        <option value="space-evenly">space-evenly</option>
+      </select>
+      <div id="flexStage" class="flex-stage">
+        <div class="flex-item">Box 1</div>
+        <div class="flex-item">Box 2</div>
+        <div class="flex-item">Box 3</div>
+      </div>
+    </section>
+
+    <section class="flex-playground">
+      <h2 style="margin-top:0;">CSS Cascade &amp; Specificity Demo</h2>
+      <p style="color:var(--muted); margin-bottom:0.5rem;">
+        <code>.spec-box.spec-highlight</code> (specificity <code>0,2,0</code>) overrides <code>p.spec-target</code> (<code>0,1,1</code>) regardless of order, while <code>#specWinner</code> (<code>1,0,0</code>) applies the gold border.
+      </p>
+      <p id="specWinner" class="spec-box spec-target spec-highlight">
+        Styled by Cascade &amp; Specificity: <code>#specWinner</code> (ID) + <code>.spec-box.spec-highlight</code> (2 classes).
+      </p>
+    </section>
+
+    <section class="explain-box">
+      <h2 style="margin-top:0; font-size:1rem;">How This Example Works &amp; What It Demonstrates</h2>
+      <p style="margin-bottom:0;">
+        Built entirely with vanilla CSS3 (no frameworks), this example demonstrates <code>position: sticky</code> on the header, <code>display: grid</code> with <code>auto-fit</code> and <code>minmax()</code> for responsive columns, nested <code>display: flex</code> for card alignment, CSS <code>:hover</code> transitions, <code>box-sizing: border-box</code>, and CSS variables (<code>var(--bg)</code>, <code>var(--surface)</code>, <code>var(--accent)</code>) toggled by a lightweight theme switch.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+    });
+    document.getElementById("justifySelect").addEventListener("change", (e) => {
+      document.getElementById("flexStage").style.justifyContent = e.target.value;
+    });
+  </script>
+</body>
+</html>
